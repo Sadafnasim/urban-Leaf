@@ -1,0 +1,2 @@
+import {Hero,About,Services} from '../sections/Intro';import {Projects,Process,Why,Testimonials} from '../sections/Work';import Showcase from '../sections/Showcase';import Contact from '../sections/Contact';
+export default function Home(){document.title='Urban Leaf | Construction, architecture and interiors';return <><Hero/><About/><Showcase/><Services/><Projects/><Process/><Why/><Testimonials/><Contact/></>}

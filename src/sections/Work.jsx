@@ -1,0 +1,22 @@
+import {useState,useRef,useLayoutEffect} from 'react';import {Link} from 'react-router-dom';import {motion,AnimatePresence} from 'framer-motion';
+import {gsap} from 'gsap';import {ScrollTrigger} from 'gsap/ScrollTrigger';import {ArrowLeft,ArrowRight} from 'lucide-react';
+import {testimonials,projects,steps,reasons,img} from '../data/site';import {Lines,Pic} from '../components/ui';
+gsap.registerPlugin(ScrollTrigger);
+export function Projects(){const [f,set]=useState('All');const list=projects.filter(p=>f==='All'||p.type===f);
+ return <section id="projects" className="sec"><Lines className="h2" lines={['Selected spaces']}/><p className="mt-4 max-w-md">Design concepts, shown for illustration.</p>
+  <div className="my-10 flex flex-wrap gap-6" role="group" aria-label="Filter projects">{['All','Residential','Commercial','Interior'].map(t=><button key={t} aria-pressed={f===t} onClick={()=>set(t)} className={`border-b-2 py-2 ${f===t?'border-forest':'border-transparent opacity-60'}`}>{t}</button>)}</div>
+  <div className="grid gap-x-8 gap-y-16 md:grid-cols-12"><AnimatePresence mode="popLayout">{list.map((p,i)=><motion.article layout key={p.id} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className={['md:col-span-8','md:col-span-4 md:mt-40','md:col-span-5','md:col-span-7 md:mt-24'][i%4]}>
+   <Link to={`/projects/${p.id}`} className="group block"><div className="relative overflow-hidden" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--x',e.clientX-r.x+'px');e.currentTarget.style.setProperty('--y',e.clientY-r.y+'px')}}>
+   <span aria-hidden className="pointer-events-none absolute left-(--x) top-(--y) z-10 hidden h-28 w-28 -translate-x-1/2 -translate-y-1/2 scale-0 place-items-center rounded-full bg-ivory text-sm text-char transition-transform group-hover:scale-100 md:grid">View project</span><div className="transition-transform duration-1000 group-hover:scale-105"><Pic src={p.img} alt={p.name} className={i%2?'h-[55vh]':'h-[70vh]'}/></div></div>
+   <div className="mt-4 flex justify-between gap-4"><h3 className="text-2xl md:text-4xl">{p.name}</h3><span>{p.type}</span></div></Link></motion.article>)}</AnimatePresence></div></section>}
+export function Process(){const ref=useRef();
+ useLayoutEffect(()=>{const mm=gsap.matchMedia(ref);mm.add('(prefers-reduced-motion: no-preference)',()=>{
+  gsap.fromTo('.line',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'.steps',start:'top 60%',end:'bottom 60%',scrub:true}});
+  gsap.utils.toArray('.step').forEach(el=>gsap.fromTo(el,{opacity:.2},{opacity:1,scrollTrigger:{trigger:el,start:'top 75%',end:'top 55%',scrub:true}}))});return()=>mm.revert()},[]);
+ return <section ref={ref} id="process" className="sec bg-stone"><div className="grid gap-12 md:grid-cols-2"><div className="self-start md:sticky md:top-32"><Lines className="h2" lines={['How a project','takes shape']}/></div>
+  <ol className="steps relative pl-8"><span className="line absolute left-0 top-0 h-full w-0.5 origin-top bg-forest"/>{steps.map(([n,d],i)=><li key={n} className="step min-h-52 py-6"><span className="font-display text-brass">{i+1}</span><h3 className="my-2 text-3xl">{n}</h3><p className="max-w-sm">{d}</p></li>)}</ol></div></section>}
+export function Why(){return <section className="grid md:grid-cols-2"><Pic parallax src={img.site} alt="Building under construction" className="min-h-[60vh]"/>
+  <div className="sec"><Lines className="h2 mb-12" lines={['Why Urban Leaf']}/>{reasons.map(([n,d])=><details key={n} name="why" className="border-b border-char/30 py-5"><summary className="cursor-pointer font-display text-xl">{n}</summary><p className="pt-3">{d}</p></details>)}</div></section>}
+export function Testimonials(){const [i,set]=useState(0),n=testimonials.length;if(!n)return null;const t=testimonials[i];
+ return <section className="sec bg-char text-ivory" aria-label="Testimonials"><div className="mb-10 min-h-48" aria-live="polite"><AnimatePresence mode="wait"><motion.blockquote key={i} initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-30}} className="max-w-4xl font-display text-3xl font-light md:text-5xl">{t.quote}<footer className="mt-6 font-sans text-base">{t.name}, {t.type}</footer></motion.blockquote></AnimatePresence></div>
+  <div className="flex gap-6"><button aria-label="Previous" onClick={()=>set((i+n-1)%n)}><ArrowLeft/></button><button aria-label="Next" onClick={()=>set((i+1)%n)}><ArrowRight/></button></div></section>}

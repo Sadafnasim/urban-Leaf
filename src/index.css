@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@theme{--color-forest:#17352a;--color-ivory:#f3efe4;--color-char:#171916;--color-brass:#b08d57;--color-stone:#d8d0bf;--font-display:Sora,sans-serif;--font-sans:Manrope,sans-serif}
+h1.hero>span:nth-child(2){padding-left:7vw}
+body{@apply bg-ivory text-char font-sans overflow-x-clip}
+h1,h2,h3{@apply font-display font-light tracking-tight}
+.wrap{@apply px-5 md:px-12}.sec{@apply px-5 md:px-12 py-24 md:py-40}.h2{@apply text-4xl md:text-7xl leading-[1.05]}
+.field{@apply w-full border-b border-char/30 bg-transparent py-3 focus:border-forest}
+:focus-visible{outline:2px solid var(--color-brass);outline-offset:3px}
+.nav-a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}.nav-a:hover{background-size:100% 1px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
